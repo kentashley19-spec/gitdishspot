@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and preferences",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "favorites": { "type": "array", "items": { "type": "string" } },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "budget": { "type": "string", "enum": ["budget", "moderate", "premium"] },
+            "categories": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Local eatery information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "price_range": { "type": "string", "enum": ["budget", "moderate", "premium"] },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "rating": { "type": "number" },
+        "image": { "type": "string" },
+        "description": { "type": "string" },
+        "views": { "type": "number" }
+      },
+      "required": ["id", "name", "location", "price_range", "categories"]
+    },
+    "Dish": {
+      "title": "Dish",
+      "description": "Food item offered by a restaurant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "restaurant_id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "image": { "type": "string" },
+        "isTrending": { "type": "boolean" }
+      },
+      "required": ["id", "restaurant_id", "name", "price", "tags"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User review for a restaurant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "restaurant_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "restaurant_id", "user_id", "rating", "comment"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A chat session between a user and admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadCountByUser": { "type": "number" },
+        "unreadCountByAdmin": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "closed"] }
+      },
+      "required": ["id", "userName", "userEmail"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A message in a chat session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isAdmin": { "type": "boolean" }
+      },
+      "required": ["id", "senderId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/chat_sessions/{sessionId}": {
+      "schema": "ChatSession",
+      "description": "Active chat sessions"
+    },
+    "/chat_sessions/{sessionId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages per session"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": "Restaurant",
+      "description": "Restaurant listings"
+    },
+    "/restaurants/{restaurantId}/dishes/{dishId}": {
+      "schema": "Dish",
+      "description": "Dishes per restaurant"
+    },
+    "/restaurants/{restaurantId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews per restaurant"
+    }
+  }
+}
